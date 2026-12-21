@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { isAgendaHome } from "./lib/agenda-host";
+import { isUnlistedLabResults } from "./lib/unlisted-pages";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -52,6 +53,15 @@ export default {
         const { default: html } = await import('../public/ajanda/index.html?raw');
         return new Response(request.method === 'HEAD' ? null : html, {
           headers: { 'content-type': 'text/html; charset=utf-8' },
+        });
+      }
+      if (isUnlistedLabResults(request)) {
+        const { default: html } = await import('../public/ms-lab-a-7k3q/index.html?raw');
+        return new Response(request.method === 'HEAD' ? null : html, {
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'x-robots-tag': 'noindex, nofollow, noarchive',
+          },
         });
       }
       const handler = await getServerEntry();
