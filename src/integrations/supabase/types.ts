@@ -19,6 +19,7 @@ export type Database = {
           events: string[]
           voter_id: string
         }
+        ComputedFields: never
         Insert: {
           events?: string[]
           voter_id: string
@@ -26,6 +27,28 @@ export type Database = {
         Update: {
           events?: string[]
           voter_id?: string
+        }
+        Relationships: []
+      }
+      model_vote_sources: {
+        Row: {
+          day: string
+          events: number
+          issued: number
+          source_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          events?: number
+          issued?: number
+          source_hash: string
+        }
+        Update: {
+          day?: string
+          events?: number
+          issued?: number
+          source_hash?: string
         }
         Relationships: []
       }
@@ -38,6 +61,7 @@ export type Database = {
           vote: number
           voter_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           figure_id: string
@@ -65,10 +89,15 @@ export type Database = {
           incorrect: number | null
           notes: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
+      admit_vote_source: {
+        Args: { new_voter: boolean; source_hash: string }
+        Returns: boolean
+      }
       cast_vote: {
         Args: {
           figure_id: string
@@ -79,7 +108,7 @@ export type Database = {
         Returns: undefined
       }
       vote_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           correct: number
           figure_id: string

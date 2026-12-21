@@ -3,7 +3,8 @@ import { getRequest } from '@tanstack/react-start/server';
 import { queryOptions } from '@tanstack/react-query';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
-import { GALLERY_BASE, type Catalog, type Counts } from './cadGallery';
+import { GALLERY_BASE, voteInputSchema, type Catalog, type Counts } from './cadGallery';
+import { recordVote } from './cadGallery.server';
 
 export const getGallery = createServerFn({ method: 'GET' }).handler(async (): Promise<{catalog: Catalog; counts: Record<string,Counts>; votesUnavailable: boolean}> => {
   const request = getRequest();
@@ -22,3 +23,6 @@ export const getGallery = createServerFn({ method: 'GET' }).handler(async (): Pr
   return { catalog, counts, votesUnavailable:Boolean(error) };
 });
 export const galleryQuery = queryOptions({queryKey:['cad-gallery'],queryFn:()=>getGallery(), staleTime:30_000});
+export const castVote = createServerFn({ method: 'POST' })
+  .inputValidator((data: unknown) => voteInputSchema.parse(data))
+  .handler(async ({ data }) => recordVote(data));

@@ -1,7 +1,14 @@
+import { z } from 'zod';
 import { pageUrl } from './seo';
 export const GALLERY_BASE = '/araclar/teknik-resim-cad/';
 export const VOTE_RULES = { minimumVotes: 5, correctRatio: 0.8, maxNote: 280, perMinute: 30 } as const;
 export type Vote = -1 | 0 | 1;
+export const voteInputSchema = z.object({
+  figureId: z.string().regex(/^p[0-9]{4}-[0-9]{2}$/),
+  vote: z.union([z.literal(-1), z.literal(0), z.literal(1)]),
+  note: z.string().max(VOTE_RULES.maxNote).optional(),
+}).strict();
+export type VoteInput = z.infer<typeof voteInputSchema>;
 export type Counts = { correct: number; incorrect: number };
 export type Figure = {
   id: string; page: number; pdf_page: number; type: string; problem_no: string | null;
