@@ -14,3 +14,12 @@ User-agent: *
 Allow: /
 
 Sitemap: https://gmay.me/sitemap.xml
+
+User-agent: GPTBot
+Disallow: /bme-q2-u0x9x6nb.html
+User-agent: CCBot
+Disallow: /bme-q2-u0x9x6nb.html
+User-agent: Google-Extended
+Disallow: /bme-q2-u0x9x6nb.html
+User-agent: ClaudeBot
+Disallow: /bme-q2-u0x9x6nb.html
